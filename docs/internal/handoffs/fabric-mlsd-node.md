@@ -9,7 +9,7 @@
 
 ## Objective and Definition of Done
 
-Create a standalone Fabric plug-in repository that owns one canonical reusable M-LSD structural-line package plus separate analysis, overlay, and planar-positions Fabric nodes. Support focused, user-authored sample content comparable to the samples in `FabricBodyMeshProvider` and `FabricScenes` so plug-in integration and intended node composition are demonstrable. Preserve the verified 512-tiny Core ML behavior, provenance, licensing, and focused reference verification. Include reproducible documentation for developers who want to convert, package, and validate another upstream M-LSD variant.
+Create a standalone Fabric plug-in repository that owns one canonical reusable M-LSD structural-line package plus separate analysis, overlay, and planar-positions Fabric nodes. Use scenes in `FabricScenes/` to demonstrate how the analysis, overlay, and planar-positions nodes work together. Preserve the verified 512-tiny Core ML behavior, provenance, licensing, and focused reference verification. Include reproducible documentation for developers who want to convert, package, and validate another upstream M-LSD variant.
 
 ## Current Repository State
 
@@ -78,26 +78,23 @@ Add a dedicated plug-in geometry node only if the built-in composition path cann
 - `docs/FABRIC_INTEGRATION_GAPS.md`
 - `ResearchFixtures/MLSD/Conversion/mlsd_variants.py`
 - `ResearchFixtures/MLSD/Conversion/requirements-model-conversion.txt`
-- `/Users/jvcleave/Documents/WORK_IN_PROGRESS/MAC_APPS/BodyMeshProvider/BodyMeshProvider/BodyMeshProvider.xcodeproj/project.pbxproj`
-- `/Users/jvcleave/Documents/WORK_IN_PROGRESS/MAC_APPS/BodyMeshProvider/BodyMeshProvider/BodyMeshProvider/Info.plist`
-- `/Users/jvcleave/Documents/WORK_IN_PROGRESS/MAC_APPS/BodyMeshProvider/FabricScenes/`
 - `/Users/jvcleave/Documents/WORK_IN_PROGRESS/MAC_APPS/Fabric/Fabric/Nodes/Plugin/`
 
 ## Intended Implementation
 
-Follow the proven Body Mesh Provider repository shape while keeping the existing root package: place the Xcode project and bundle sources under `FabricMLSDNode/`, reference the root package as a local Swift package, and build Fabric's module from the adjacent checkout before compiling the bundle. Use `com.jvclabs.FabricMLSDNode`, module/product name `FabricMLSDNode`, and bundle name `FabricMLSDNode.fabricplugin`. Keep registration in a minimal `FabricMLSDPlugin` principal class and do not register placeholder nodes. Add `FabricScenes/README.md` now; add actual `.fabric` scenes only when the real nodes can serialize into them.
+Keep the existing root package. Place the Xcode project and bundle sources under `FabricMLSDNode/`, reference the root package as a local Swift package, and build Fabric's module from the adjacent checkout before compiling the bundle. Use `com.jvclabs.FabricMLSDNode`, module/product name `FabricMLSDNode`, and bundle name `FabricMLSDNode.fabricplugin`. Keep registration in a minimal `FabricMLSDPlugin` principal class and do not register placeholder nodes. Add `FabricScenes/README.md` now; add actual `.fabric` scenes only when the real nodes can serialize into them.
 
 ## Verification Command and Latest Result
 
 Previous milestone: `swift test` passed on 2026-09-18 with 6 tests in 2 suites. `swift package dump-package` confirmed macOS 15.0 and no external package dependencies. Production and research model/license copies matched the pinned SHA-256 values.
 
-Pre-build checks passed: `plutil -lint` accepts both `FabricMLSDNode/FabricMLSDNode/Info.plist` and `FabricMLSDNode/FabricMLSDNode.xcodeproj/project.pbxproj`; a project scan found no copied Body Mesh or CoMotion references.
+`plutil -lint` passed for both `FabricMLSDNode/FabricMLSDNode/Info.plist` and `FabricMLSDNode/FabricMLSDNode.xcodeproj/project.pbxproj`.
 
 Debug `xcodebuild` passed after correcting two cache-layout issues discovered by the initial attempts. The first attempt reused Fabric's existing `.build` and found an older-compiler module. The scaffold now builds Fabric in the ignored repository-local `.fabric-spm/` scratch directory. Xcode 27's default SwiftPM build system does not produce the module-map layout required by Fabric's current external plug-in setup, so the preparation phase explicitly uses SwiftPM's native build system and all dependency paths point into the isolated scratch root.
 
 The built Debug bundle reports identifier `com.jvclabs.FabricMLSDNode`, API version 1, principal class `FabricMLSDNode.FabricMLSDPlugin`, and minimum macOS 15.0. It is arm64, contains the Metal preprocessor plus the pinned model and license with matching hashes, installs to the user Fabric plug-in directory, and both built and installed bundles pass strict deep signature verification. Warnings came from Fabric and its dependencies, not the new plug-in source.
 
-Release `xcodebuild` also passed. Its arm64 bundle and the installed copy both pass strict deep signature verification. Release metadata reports identifier `com.jvclabs.FabricMLSDNode`, API version 1, principal class `FabricMLSDNode.FabricMLSDPlugin`, and minimum macOS 15.0. The embedded model SHA-256 is `3394446fabb834545a11f7445965ed31ffc43e3d1a5d4c19a00bbeeca7c804f3`; the embedded license SHA-256 is `b8a6637c19443e6792ce93c37fe1faac3c745e319ffcd90ac8be0a170a9a1900`. The package regression run passed all 6 tests in 2 suites, including the CPU city reference. `git diff --check` passed, and the source/project audit found no MESS import or copied Body Mesh/CoMotion reference.
+Release `xcodebuild` also passed. Its arm64 bundle and the installed copy both pass strict deep signature verification. Release metadata reports identifier `com.jvclabs.FabricMLSDNode`, API version 1, principal class `FabricMLSDNode.FabricMLSDPlugin`, and minimum macOS 15.0. The embedded model SHA-256 is `3394446fabb834545a11f7445965ed31ffc43e3d1a5d4c19a00bbeeca7c804f3`; the embedded license SHA-256 is `b8a6637c19443e6792ce93c37fe1faac3c745e319ffcd90ac8be0a170a9a1900`. The package regression run passed all 6 tests in 2 suites, including the CPU city reference. `git diff --check` passed, and the source/project audit found no MESS imports.
 
 Current documentation/tooling checks: the two Python variant-contract tests pass; all three research scripts compile; converter `--help` exposes the four variants and defaults to 512-tiny; the existing Core ML artifact compiles successfully with `coremlcompiler`; `swift test` still passes all 6 tests in 2 suites. A clean Python 3.10 install exposed an incompatible unconstrained SciPy selection, so compatible JAX 0.4.30, JAXlib 0.4.30, and SciPy 1.10.1 versions are now pinned. With those pins, the converter regenerated 512-tiny successfully from the pinned checkpoint and the parameterized reference generator produced JSON and preview files byte-for-byte identical to the accepted baseline. The regenerated `.mlmodel` hash differs because its descriptive author metadata no longer mentions MESS; CPU numerical parity is unchanged.
 
