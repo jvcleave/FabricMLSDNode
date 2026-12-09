@@ -7,10 +7,10 @@ Fabric Editor.
 
 [`MLSDGeoExample.fabric`](MLSDGeoExample.fabric) is the user-authored geometry
 sample. It connects analysis `Lines` and `Size` to `M-LSD Positions`, sends
-the resulting endpoint pairs to Geometry Compose with `Primitive = Line`, and
-renders the geometry through Mesh with a Color Material.
-[`MLSDGeoExample.jpg`](MLSDGeoExample.jpg) shows the node graph and rendered
-line geometry in Fabric Editor.
+the endpoint pairs through **Stream from Array** (`Vector 3`) and **Points
+Compose**, then draws them with **Geometry Compose** (`Primitive = Line`) and a
+Mesh with a Color Material. [`MLSDGeoExample.jpg`](MLSDGeoExample.jpg) shows
+the line output in the earlier Editor; the saved graph uses the current nodes.
 
 Both scenes reference the included JPEG by a relative path. Keep the JPEG
 beside the scenes when moving them. The geometry scene also contains an

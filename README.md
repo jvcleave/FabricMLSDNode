@@ -82,12 +82,15 @@ wiring is:
 Image Provider: Image → M-LSD Analyze: Image
 M-LSD Analyze: Lines → M-LSD Positions: Lines
 M-LSD Analyze: Size → M-LSD Positions: Size
-M-LSD Positions: Positions → Geometry Compose: Positions
+M-LSD Positions: Positions → Stream from Array: Array
+Stream from Array: Stream → Points Compose: Positions
+Points Compose: Points → Geometry Compose: Points
 Geometry Compose: Geometry → Mesh: Geometry
 Color Material: Material → Mesh: Material
 ```
 
-Set `Geometry Compose` to `Primitive = Line`. The `Size` connection is
+Set **Stream from Array** to `Vector 3` and **Geometry Compose** to
+`Primitive = Line`. The `Size` connection is
 required for nonempty lines because it preserves the analyzed image's aspect
 ratio; omitting it produces a recoverable validation error. The included
 scene uses the bundled `DubaiTestImage.jpg` through Image Provider.
@@ -212,15 +215,11 @@ Normalized bottom-left `(0, 0)` maps to the plane's lower-left corner and
 `Sizing Dimension = Width`, both occupy the same plane before object
 transforms. The positions are planar placements, not recovered 3D depth.
 
-For an initial geometry experiment, connect `Positions` to Fabric's
-`Geometry Compose`, set its `Primitive` to `Line`, then connect its `Geometry`
-to a `Mesh` with a material. The ordered pairs form independent line
-segments. The included geometry example demonstrates this path. Fabric's
-current `Geometry Compose` only replaces its vertex data
-when Positions is nonempty; when detections drop to zero, it may continue
-showing the previous lines. The nonempty → empty transition has not yet been
-verified in the live example. A dedicated geometry node remains a separate
-milestone if that host limitation prevents a correct live graph.
+On current Fabric, send `Positions` through **Stream from Array** (`Vector 3`)
+and **Points Compose** before connecting to **Geometry Compose** (`Primitive = Line`).
+The unwired Connectivity input draws the positions in order, so each pair forms
+an independent line. The geometry example uses this path in place of the
+retired array-to-geometry node.
 
 ## Samples
 

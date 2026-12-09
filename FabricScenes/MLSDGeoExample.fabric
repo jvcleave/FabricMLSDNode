@@ -25,18 +25,6 @@
     },
     {
       "active" : true,
-      "outletPortID" : "AE7764E8-22B9-4E07-9537-6899A75DC719",
-      "id" : "96C2434F-1A20-4626-8722-2A17103DC1AC",
-      "inletPortID" : "1C428542-88E2-40D2-A0B2-B0AB1440244F"
-    },
-    {
-      "active" : true,
-      "outletPortID" : "7035A750-D2D8-4126-9450-013AA71913D6",
-      "id" : "3D6C5902-3081-486E-B50E-3E4527CE9529",
-      "inletPortID" : "B33CE3A3-DDF4-4A2D-9FC6-26DEAD086295"
-    },
-    {
-      "active" : true,
       "outletPortID" : "5D5E4B98-0813-4CDF-8985-6978689D1F45",
       "id" : "A9A5B839-2475-462E-BA02-8AA31D105CDB",
       "inletPortID" : "25C54BE5-853D-4DDA-BCDD-7835D48AB945"
@@ -52,6 +40,30 @@
       "id" : "6153F7B2-E178-4E0C-B76F-71F70D933C52",
       "outletPortID" : "06D730D9-B245-4D85-8570-3517392CDF1D",
       "active" : true
+    },
+    {
+      "active" : true,
+      "id" : "99896CDD-1994-4193-B89F-0BF28F03BE62",
+      "inletPortID" : "38521F0B-CCCA-4D6A-8A24-80EC79FF3E35",
+      "outletPortID" : "AE7764E8-22B9-4E07-9537-6899A75DC719"
+    },
+    {
+      "active" : true,
+      "id" : "0EB6A78A-BFFD-4036-8163-B98FE16751BE",
+      "inletPortID" : "B329CEEF-08CC-4CF5-A478-3D9EF5006888",
+      "outletPortID" : "27323CB2-E91C-4198-B08E-F7DC84277F6C"
+    },
+    {
+      "active" : true,
+      "id" : "08B33ED4-6F1D-488C-BF55-54E6102485D1",
+      "inletPortID" : "76336731-9016-4A47-8750-6D6C98AEFEB9",
+      "outletPortID" : "2A6B79A3-ED91-4ECB-8B85-8107C8CA15D0"
+    },
+    {
+      "active" : true,
+      "id" : "B7F05E25-7903-448D-BB2A-C7E737BC47CE",
+      "inletPortID" : "B33CE3A3-DDF4-4A2D-9FC6-26DEAD086295",
+      "outletPortID" : "FAD85B97-6980-4474-BD63-7FA30E5407B2"
     }
   ],
   "id" : "5E78C6B0-A484-4DA3-8882-6EF6884057EC",
@@ -554,66 +566,154 @@
       }
     },
     {
-      "type" : "graphics.fabric.CoreNodes\/PixelArrayToGeometryNode",
+      "type" : "graphics.fabric.CoreNodes\/ArrayToStreamNode",
       "value" : {
+        "id" : "1C07476B-AB07-4D5C-87F0-5EAD228219A0",
+        "nodeOffset" : [
+          -570,
+          550
+        ],
         "ports" : [
           {
+            "name" : "inputArray",
             "payload" : {
               "base" : {
-                "published" : false,
-                "name" : "Positions",
-                "portDescription" : "Per-vertex position (XYZ). One vertex per element.",
-                "id" : "1C428542-88E2-40D2-A0B2-B0AB1440244F",
-                "kind" : "Inlet"
-              },
-              "type" : "Array of Vector 3",
-              "isParameterPort" : false,
-              "isProxyPort" : false
-            },
-            "name" : "inputPositions"
-          },
-          {
-            "payload" : {
-              "type" : "Array of Vector 4",
-              "isParameterPort" : false,
-              "isProxyPort" : false,
-              "base" : {
-                "portDescription" : "Optional per-vertex quaternion orientation (X, Y, Z, W); its local +Z becomes the vertex normal. Defaults to identity (normal +Z) when unconnected.",
-                "id" : "38B2B53A-0D3D-430D-9436-DCE95339E5B1",
-                "name" : "Orientations",
+                "id" : "38521F0B-CCCA-4D6A-8A24-80EC79FF3E35",
                 "kind" : "Inlet",
+                "name" : "Array",
+                "portDescription" : "The values to copy to the GPU",
                 "published" : false
-              }
-            },
-            "name" : "inputOrientations"
+              },
+              "isParameterPort" : false,
+              "isProxyPort" : false,
+              "type" : "Array of Vector 3"
+            }
           },
           {
-            "name" : "inputUVs",
+            "name" : "outputStream",
             "payload" : {
-              "type" : "Array of Vector 2",
-              "isProxyPort" : false,
-              "isParameterPort" : false,
               "base" : {
+                "id" : "27323CB2-E91C-4198-B08E-F7DC84277F6C",
+                "kind" : "Outlet",
+                "name" : "Stream",
+                "portDescription" : "The values as a stream",
+                "published" : false
+              },
+              "isParameterPort" : false,
+              "isProxyPort" : false,
+              "type" : "Stream of Vector 3"
+            }
+          }
+        ],
+        "strategy" : "Vector 3"
+      }
+    },
+    {
+      "type" : "graphics.fabric.CoreNodes\/ComposePointsNode",
+      "value" : {
+        "customAttributes" : [
+
+        ],
+        "hasColors" : false,
+        "hasNormals" : false,
+        "hasPreviousPositions" : false,
+        "hasRotations" : false,
+        "hasScales" : false,
+        "hasSizes" : false,
+        "hasStrokeStarts" : false,
+        "hasTexcoords" : false,
+        "id" : "AD697427-78D4-48E3-89BA-71E7FF47A8D1",
+        "nodeOffset" : [
+          -360,
+          550
+        ],
+        "ports" : [
+          {
+            "name" : "inputPositions",
+            "payload" : {
+              "base" : {
+                "id" : "B329CEEF-08CC-4CF5-A478-3D9EF5006888",
                 "kind" : "Inlet",
-                "id" : "08260A4D-4D75-40F3-91F7-D7C1017A7C28",
-                "name" : "UVs",
-                "published" : false,
-                "portDescription" : "Optional per-vertex texture coordinate. Defaults to a planar [0,1] projection of the XY bounds when unconnected."
-              }
+                "name" : "Positions",
+                "portDescription" : "One position per point",
+                "published" : false
+              },
+              "isParameterPort" : false,
+              "isProxyPort" : false,
+              "type" : "Stream of Vector 3"
+            }
+          },
+          {
+            "name" : "outputPoints",
+            "payload" : {
+              "base" : {
+                "id" : "2A6B79A3-ED91-4ECB-8B85-8107C8CA15D0",
+                "kind" : "Outlet",
+                "name" : "Points",
+                "portDescription" : "The published points",
+                "published" : false
+              },
+              "isParameterPort" : false,
+              "isProxyPort" : false,
+              "type" : "Points"
+            }
+          }
+        ],
+        "tracksMotion" : false
+      }
+    },
+    {
+      "type" : "graphics.fabric.CoreNodes\/GeometryComposeNode",
+      "value" : {
+        "id" : "F8A8F2FF-5ECC-4E12-84BC-D5C7F993E55C",
+        "nodeOffset" : [
+          -175,
+          550
+        ],
+        "ports" : [
+          {
+            "name" : "inputPoints",
+            "payload" : {
+              "base" : {
+                "id" : "76336731-9016-4A47-8750-6D6C98AEFEB9",
+                "kind" : "Inlet",
+                "name" : "Points",
+                "portDescription" : "The points to draw",
+                "published" : false
+              },
+              "isParameterPort" : false,
+              "isProxyPort" : false,
+              "type" : "Points"
+            }
+          },
+          {
+            "name" : "inputConnectivity",
+            "payload" : {
+              "base" : {
+                "id" : "E4BEDD23-F246-4850-954D-404B937F99D9",
+                "kind" : "Inlet",
+                "name" : "Connectivity",
+                "portDescription" : "Which points to draw, in order, by index, with -1 restarting a strip. Unwired, every point in order",
+                "published" : false
+              },
+              "isParameterPort" : false,
+              "isProxyPort" : false,
+              "type" : "Stream of Int"
             }
           },
           {
             "name" : "inputPrimitiveType",
             "payload" : {
-              "isParameterPort" : true,
               "base" : {
+                "id" : "06521DF3-2E1A-4750-951B-A0AC337A5972",
+                "kind" : "Inlet",
                 "name" : "Primitive",
                 "parameter" : {
-                  "type" : "string",
                   "base" : {
-                    "description" : "Rendering primitive type for the geometry mesh",
-                    "defaultValue" : "Point",
                     "controlType" : "dropdown",
+                    "defaultValue" : "Triangle",
+                    "description" : "Rendering primitive type for the geometry mesh",
+                    "id" : "06521DF3-2E1A-4750-951B-A0AC337A5972",
                     "label" : "Primitive",
                     "options" : [
                       "Point",
@@ -622,15 +722,14 @@
                       "Triangle",
                       "Triangle Strip"
                     ],
-                    "id" : "75683476-233E-494E-B50C-7A49BE23B859",
                     "value" : "Line"
-                  }
+                  },
+                  "type" : "string"
                 },
-                "kind" : "Inlet",
-                "id" : "75683476-233E-494E-B50C-7A49BE23B859",
-                "published" : false,
-                "portDescription" : "Rendering primitive type for the geometry mesh"
+                "portDescription" : "Rendering primitive type for the geometry mesh",
+                "published" : false
               },
+              "isParameterPort" : true,
               "isProxyPort" : false,
               "type" : "String"
             }
@@ -638,23 +737,18 @@
           {
             "name" : "outputGeometry",
             "payload" : {
-              "type" : "Geometry",
-              "isProxyPort" : false,
-              "isParameterPort" : false,
               "base" : {
+                "id" : "FAD85B97-6980-4474-BD63-7FA30E5407B2",
+                "kind" : "Outlet",
                 "name" : "Geometry",
-                "published" : false,
-                "id" : "7035A750-D2D8-4126-9450-013AA71913D6",
                 "portDescription" : "The generated geometry mesh",
-                "kind" : "Outlet"
-              }
+                "published" : false
+              },
+              "isParameterPort" : false,
+              "isProxyPort" : false,
+              "type" : "Geometry"
             }
           }
-        ],
-        "id" : "D056ED9B-6410-4255-B7F2-C0DDF64E7637",
-        "nodeOffset" : [
-          -571.859375,
-          555.328125
         ]
       }
     },
@@ -713,34 +807,6 @@
               },
               "isProxyPort" : false,
               "type" : "Color"
-            }
-          },
-          {
-            "name" : "inputPointSize",
-            "payload" : {
-              "type" : "Float",
-              "isParameterPort" : true,
-              "isProxyPort" : false,
-              "base" : {
-                "name" : "Point Size",
-                "parameter" : {
-                  "type" : "float",
-                  "base" : {
-                    "description" : "Point Size",
-                    "defaultValue" : 1,
-                    "controlType" : "slider",
-                    "label" : "Point Size",
-                    "min" : 0.5,
-                    "max" : 64,
-                    "id" : "DE2DE65F-82BF-4380-AF85-166B7BB2760A",
-                    "value" : 1
-                  }
-                },
-                "id" : "DE2DE65F-82BF-4380-AF85-166B7BB2760A",
-                "kind" : "Inlet",
-                "published" : false,
-                "portDescription" : "Point Size"
-              }
             }
           },
           {
@@ -929,34 +995,6 @@
               "isParameterPort" : true
             },
             "name" : "inputRenderOrder"
-          },
-          {
-            "payload" : {
-              "base" : {
-                "portDescription" : "Render pass index for multi-pass rendering",
-                "name" : "Render Pass",
-                "parameter" : {
-                  "type" : "int",
-                  "base" : {
-                    "max" : 1,
-                    "controlType" : "inputfield",
-                    "defaultValue" : 0,
-                    "value" : 0,
-                    "min" : 0,
-                    "description" : "Render pass index for multi-pass rendering",
-                    "id" : "164F389E-E569-42E5-972C-16520B1175DB",
-                    "label" : "Render Pass"
-                  }
-                },
-                "id" : "164F389E-E569-42E5-972C-16520B1175DB",
-                "kind" : "Inlet",
-                "published" : false
-              },
-              "isParameterPort" : true,
-              "isProxyPort" : false,
-              "type" : "Int"
-            },
-            "name" : "inputRenderPass"
           },
           {
             "payload" : {
@@ -1209,8 +1247,8 @@
           }
         ],
         "nodeOffset" : [
-          -372.4140625,
-          645.265625
+          45,
+          635
         ]
       }
     },

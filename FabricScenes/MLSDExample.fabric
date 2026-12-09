@@ -682,34 +682,6 @@
           },
           {
             "payload" : {
-              "isParameterPort" : true,
-              "isProxyPort" : false,
-              "base" : {
-                "name" : "Render Pass",
-                "kind" : "Inlet",
-                "portDescription" : "Render pass index for multi-pass rendering",
-                "published" : false,
-                "parameter" : {
-                  "base" : {
-                    "description" : "Render pass index for multi-pass rendering",
-                    "value" : 0,
-                    "max" : 1,
-                    "label" : "Render Pass",
-                    "controlType" : "inputfield",
-                    "id" : "8B5CA121-9BD7-4C8C-A690-C945148F8256",
-                    "defaultValue" : 0,
-                    "min" : 0
-                  },
-                  "type" : "int"
-                },
-                "id" : "8B5CA121-9BD7-4C8C-A690-C945148F8256"
-              },
-              "type" : "Int"
-            },
-            "name" : "inputRenderPass"
-          },
-          {
-            "payload" : {
               "base" : {
                 "portDescription" : "Position in 3D space (X, Y, Z) in world units",
                 "parameter" : {

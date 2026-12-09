@@ -311,7 +311,7 @@ auto-layout; it should also define truncation behavior when labels exceed the
 chosen maximum. This would let external plug-ins keep readable names without
 managing Fabric's layout themselves.
 
-## 8. Geometry Compose retains old vertices when Positions becomes empty
+## 8. Retired array-to-geometry node retained old vertices
 
 **Observed constraint:** `PixelArrayToGeometryNode.evaluate()` calls
 `PointCloudGeometry.setData(...)` only when `inputPositions.value` is
@@ -324,18 +324,12 @@ Host source: `Fabric/Nodes/Geometry/PixelArrayToGeometryNode.swift` in the
 adjacent Fabric repository. This is a source-level finding; a live Editor
 zero-line transition has not yet been verified.
 
-**Local workaround:** Document `Positions → Geometry Compose (Line) → Mesh`
-as an initial geometry experiment, not a validated live zero-line solution.
-Keep zero-line publication explicit in the positions adapter. If the host
-behavior persists in a live graph, a dedicated plug-in geometry node can own
-and clear its stable geometry instance on empty input.
-
-**Potential Fabric API direction:** Have Geometry Compose treat an empty
-Positions array as a valid update and clear its vertex data, then force
-publication of the changed geometry even when the object identity is stable.
-Add a transition test covering nonempty → empty → nonempty arrays for Point
-and Line primitives. This is likely a host-node correctness fix rather than a
-new plug-in API.
+**Current path:** Fabric no longer registers `PixelArrayToGeometryNode`. The
+[geometry sample](../FabricScenes/README.md) now sends the array through
+Stream from Array and Points Compose to the new Geometry Compose. Points
+Compose publishes no Points for an empty stream. The saved-scene verifier
+checks that the mesh clears when detections reach zero and restores the line
+geometry when detections return.
 
 ## Existing Fabric GitHub issue coverage
 
@@ -352,13 +346,13 @@ the complete contract proposed above.
 | 5. Independent Processor cadence | None found | **Untracked.** Open a focused issue for future-frame/time/token evaluation requests that preserve Processor semantics and cancel with node lifecycle. |
 | 6. Supported plug-in build surface | [#308 SwiftPM embeds resources not needed for plugins](https://github.com/Fabric-Project/Fabric/issues/308) | **Partial.** Its proposed Fabric Plugin target addresses redundant resources, but not compiler-version artifacts, module-map layout, configuration matching, or a stable SDK/build helper. Expand #308 if one plug-in build epic is desired; otherwise open a narrower SDK/tooling issue linked to it. |
 | 7. Configurable canvas-node width | Closed [#110 Node title legibility](https://github.com/Fabric-Project/Fabric/issues/110); closed [#221 Layout issues](https://github.com/Fabric-Project/Fabric/issues/221) | **Adjacent only.** Neither supplies a plug-in preferred/minimum width or content-aware port-label layout contract. Open a focused editor/API issue. |
-| 8. Geometry Compose empty-array clearing | [#265 Line Geometry Node](https://github.com/Fabric-Project/Fabric/issues/265) is adjacent only | **Untracked.** #265 concerns generating thick line geometry, not clearing composed geometry. After reproducing the nonempty → empty transition live, open a focused Geometry Compose correctness issue with a transition test. |
+| 8. Retired array-to-geometry node | [#265 Line Geometry Node](https://github.com/Fabric-Project/Fabric/issues/265) is adjacent only | **Historical.** The current sample uses the Streams/Points path instead. |
 
 Track asynchronous frame admission and export settling on
 [#247](https://github.com/Fabric-Project/Fabric/issues/247), add the missing
 plug-in build requirements to [#308](https://github.com/Fabric-Project/Fabric/issues/308),
-and file focused issues for gaps 5 and 7. Gap 8 should wait for the planned live
-transition reproduction. Gap 1 needs an explicit decision from the #296 owners
+and file focused issues for gaps 5 and 7. Gap 1 needs an explicit decision
+from the #296 owners
 on whether plug-in-defined serialized values belong within that issue's scope.
 
 ## Proposal priorities
@@ -369,5 +363,4 @@ Custom value registration would most improve plug-in ergonomics and preserve
 atomic domain contracts. A general cadence API is useful but can follow the
 core asynchronous scheduling contract. Configurable node width is a lower-risk
 editor ergonomics improvement that would benefit any plug-in with descriptive
-port labels. Geometry Compose's empty-array behavior is a focused correctness
-fix if confirmed in a live graph.
+port labels.

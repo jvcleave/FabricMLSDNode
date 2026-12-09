@@ -25,7 +25,7 @@ func expect(_ condition: Bool, _ message: String) throws
 final class StaticImageSource: Node
 {
     override class var name: String { "M-LSD Test Image Source" }
-    override class var nodeType: Node.NodeType { .Utility }
+    override class var nodeType: Node.NodeType { .GraphUtility }
     override class var nodeExecutionMode: Node.ExecutionMode { .Processor }
     override class var nodeTimeMode: Node.TimeMode { .None }
     override class var nodeDescription: String { "Publishes a test image on demand" }
@@ -351,6 +351,8 @@ func testSavedScenes() throws
     {
         let url = sourceURL.deletingLastPathComponent().appendingPathComponent("\(name).fabric")
         let graph = try decoder.decode(Graph.self, from: Data(contentsOf: url))
+        try expect(graph.missingNodeDiagnostics.isEmpty && graph.droppedPortStateDiagnostics.isEmpty
+                   && graph.droppedConnectionDiagnostics.isEmpty, "\(name) did not load cleanly")
         let savedAnalysis = AnalysisPorts(node: try require(graph.nodes.first { type(of: $0) == analyzeClass }, "\(name) lost Analyze"))
         try expect(savedAnalysis.maxLines.value == 200, "\(name) lost its authored Max Lines value")
         let savedProvider = try require(graph.nodes.compactMap { $0 as? ImageProviderNode }.first, "\(name) lost Image Provider")
@@ -370,8 +372,10 @@ func testSavedScenes() throws
         try expect((1...200).contains(count), "\(name) did not detect any lines within the saved limit")
         try analysis.expectResult(image: image, lineCount: count)
 
-        if let compose = reopened.nodes.compactMap({ $0 as? PixelArrayToGeometryNode }).first
+        if name == "MLSDGeoExample"
         {
+            let compose = try require(reopened.nodes.compactMap { $0 as? GeometryComposeNode }.first,
+                                      "\(name) lost Geometry Compose")
             let mesh = try require(reopened.nodes.compactMap { $0 as? MeshNode }.first, "\(name) lost Mesh")
             try expect(mesh.inputGeometry.value === compose.geometry && compose.geometry.vertexCount == 2 * count
                        && compose.geometry.primitiveType == .line, "\(name) did not produce two line vertices per segment")
@@ -394,6 +398,22 @@ func testSavedScenes() throws
         }
         try expect(pixels.contains { $0 > 0.05 }, "\(name) rendered an empty image")
         print("\(name) loaded, round-tripped Max Lines = 200, and rendered \(count) paired lines")
+
+        if name == "MLSDGeoExample"
+        {
+            let mesh = try require(reopened.nodes.compactMap { $0 as? MeshNode }.first, "\(name) lost Mesh")
+            analysis.minScore.value = 1
+            try fixture.drawUntil("\(name) did not clear geometry when detections became empty")
+            {
+                analysis.count.value == 0 && mesh.inputGeometry.value == nil
+            }
+            analysis.minScore.value = 0.05
+            try fixture.drawUntil("\(name) did not restore geometry when detections returned")
+            {
+                analysis.count.value == count && mesh.inputGeometry.value?.vertexCount == 2 * count
+            }
+            print("\(name) cleared and restored its line geometry as detections changed")
+        }
     }
 }
 
