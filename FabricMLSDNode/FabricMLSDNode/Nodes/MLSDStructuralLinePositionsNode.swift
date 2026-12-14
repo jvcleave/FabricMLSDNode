@@ -16,9 +16,9 @@ public final class MLSDStructuralLinePositionsNode: Node
         "Converts normalized M-LSD lines into ordered, unmerged endpoint positions on an XY plane."
     }
 
-    public override class func registerPorts(context: Context) -> [(name: String, port: Fabric.Port)]
+    public override class func registerPorts() -> [(name: String, port: Fabric.Port)]
     {
-        super.registerPorts(context: context) +
+        super.registerPorts() +
         [
             (
                 "inputSegments",

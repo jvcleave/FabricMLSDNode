@@ -18,9 +18,9 @@ public final class MLSDStructuralLineOverlayNode: Node
         "Draws independent structural line segments over an image in presentation coordinates."
     }
 
-    public override class func registerPorts(context: Context) -> [(name: String, port: Fabric.Port)]
+    public override class func registerPorts() -> [(name: String, port: Fabric.Port)]
     {
-        super.registerPorts(context: context) +
+        super.registerPorts() +
         [
             ("inputImage", NodePort<FabricImage>(name: "Image", kind: .Inlet,
                 description: "Background image in Fabric presentation orientation")),

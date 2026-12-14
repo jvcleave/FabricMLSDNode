@@ -114,6 +114,40 @@ builds against the adjacent Fabric checkout. Override its location with the
 
 ## Build and install
 
+This source targets [Fabric 1.0 Beta 2](https://github.com/Fabric-Project/Fabric/releases/tag/Releases/Beta-2) (`aa9be37f`, Satin `77dbff5a`). Its node overrides require the new `registerPorts()` API.
+
+Use a source-built Editor with the same Debug or Release configuration as the plug-in. The signed Beta 2 download rejects these local bundles during macOS library validation.
+
+### Prepare a source download
+
+Extract the ZIP and keep its sample assets together. With Xcode selected,
+run these commands once from the directory **containing** the extracted folder.
+If you already have a prepared Beta 2 checkout named `Fabric` there, skip this step.
+
+```sh
+git clone --branch Releases/Beta-2 --recurse-submodules https://github.com/Fabric-Project/Fabric.git Fabric
+(
+  cd Fabric
+  git submodule update --init --checkout -- Fabric-Samples
+  bash scripts/build-syphon-xcframework.sh
+  printf 'MACOSX_DEPLOYMENT_TARGET = 15.0\nCODE_SIGNING_ALLOWED = NO\n' > Hap.local.xcconfig
+  XCODE_XCCONFIG_FILE="$PWD/Hap.local.xcconfig" bash scripts/build-hapinavfoundation-xcframework.sh
+  cp Fabric.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved Package.resolved
+  xcrun swift build --build-system native --configuration debug
+)
+```
+
+The local settings apply only to the Hap dependency, which otherwise requests
+its original developer’s signing certificate. To run the plug-in, build the
+Fabric Editor scheme from that checkout in Debug using local signing with
+Hardened Runtime disabled for the development target. Quit the Editor before
+installing the plug-in and restart it afterward.
+
+### Build the plug-in
+
+Run the following commands inside the extracted plug-in folder. The build
+replaces any existing development bundle of the same name, so back it up first.
+
 Build the reusable package and its reference tests with:
 
 ```sh
@@ -129,6 +163,7 @@ xcodebuild \
   -scheme FabricMLSDNode \
   -configuration Debug \
   -destination 'platform=macOS' \
+  FABRIC_SPM_SCRATCH_PATH="$PWD/../Fabric/.build" \
   build
 ```
 

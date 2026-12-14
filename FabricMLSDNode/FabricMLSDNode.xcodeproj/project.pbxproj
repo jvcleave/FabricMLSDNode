@@ -311,7 +311,7 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = 889HC48YMG;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				FABRIC_SOURCE_ROOT = "$(PROJECT_DIR)/../../Fabric";
@@ -350,6 +350,12 @@
 					-I,
 					-Xcc,
 					"$(FABRIC_SOURCE_ROOT)/Satin/Sources/SatinCore/include",
+					-Xcc,
+					"-fmodule-map-file=$(FABRIC_SPM_SCRATCH_PATH)/checkouts/zstd/lib/module.modulemap",
+					-Xcc,
+					-I,
+					-Xcc,
+					"$(FABRIC_SPM_SCRATCH_PATH)/checkouts/zstd/lib",
 					-Xcc,
 					"-fmodule-map-file=$(FABRIC_SPM_SCRATCH_PATH)/checkouts/swift-numerics/Sources/_NumericsShims/include/module.modulemap",
 					-Xcc,
@@ -445,7 +451,7 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = 889HC48YMG;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				FABRIC_SOURCE_ROOT = "$(PROJECT_DIR)/../../Fabric";
@@ -484,6 +490,12 @@
 					-I,
 					-Xcc,
 					"$(FABRIC_SOURCE_ROOT)/Satin/Sources/SatinCore/include",
+					-Xcc,
+					"-fmodule-map-file=$(FABRIC_SPM_SCRATCH_PATH)/checkouts/zstd/lib/module.modulemap",
+					-Xcc,
+					-I,
+					-Xcc,
+					"$(FABRIC_SPM_SCRATCH_PATH)/checkouts/zstd/lib",
 					-Xcc,
 					"-fmodule-map-file=$(FABRIC_SPM_SCRATCH_PATH)/checkouts/swift-numerics/Sources/_NumericsShims/include/module.modulemap",
 					-Xcc,

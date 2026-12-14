@@ -17,9 +17,9 @@ public final class MLSDStructuralLineAnalysisNode: Node
         "Detects independent scored line segments in an image using M-LSD 512-tiny."
     }
 
-    public override class func registerPorts(context: Context) -> [(name: String, port: Fabric.Port)]
+    public override class func registerPorts() -> [(name: String, port: Fabric.Port)]
     {
-        super.registerPorts(context: context) +
+        super.registerPorts() +
         [
             (
                 "inputImage",
